@@ -24,9 +24,13 @@
         <button id="-">-</button>
         <button id="*">*</button>
         <button id="/">/</button>
+    </div>
+    <div id="other">
         <button id="=">=</button>
         <button id="clear">Clear</button>
     </div>
+        
+    
 
     <script>
         function add (a, b) {
@@ -71,6 +75,12 @@
         let numberBtns = document.querySelectorAll("#numbers button");
         numberBtns.forEach(btn => btn.addEventListener("click", event => {
             a += event.target.textContent
+            updateDisplay();
+        }));
+
+        let operatorBtns = document.querySelectorAll("#operators button");
+        operatorBtns.forEach(btn => btn.addEventListener("click", event =>{
+            operator = event.target.textContent;
             updateDisplay();
         }));
 
