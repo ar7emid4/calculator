@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <p>*Display*</p>
+    <p id="display">*Display*</p>
     <div id="numbers">
         <button id="1">1</button>
         <button id="2">2</button>
@@ -42,9 +42,9 @@
             return a / b;
         }
 
-        let a;
-        let b;
-        let operator;
+        let a = "";
+        let b = "";
+        let operator = "";
 
         function operate (a, b, operator) {
             switch (operator) {
@@ -63,6 +63,18 @@
             }
         }
 
+        function updateDisplay () {
+            let display = document.querySelector("#display");
+            display.textContent = a + " " + operator + " " + b;
+        }
+
+        let numberBtns = document.querySelectorAll("#numbers button");
+        numberBtns.forEach(btn => btn.addEventListener("click", event => {
+            a += event.target.textContent
+            updateDisplay();
+        }));
+
+        
     </script>
 </body>
 </html>
