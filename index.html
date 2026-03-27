@@ -19,6 +19,28 @@
         function divide (a, b) {
             return a / b;
         }
+
+        let a;
+        let b;
+        let operator;
+
+        function operate (a, b, operator) {
+            switch (operator) {
+                case "+":
+                    return add(a, b);
+                    break;
+                case "-":
+                    return substract(a, b);
+                    break;
+                case "*":
+                    return multiply(a, b);
+                    break;
+                case "/":
+                    return divide(a, b);
+                    break
+            }
+        }
+        
     </script>
 </body>
 </html>
