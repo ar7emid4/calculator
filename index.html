@@ -34,7 +34,7 @@
 
     <script>
         function add (a, b) {
-            return a + b;
+            return +a + +b;
         };
         function substract (a, b) {
             return a - b;
@@ -76,7 +76,11 @@
 
         let numberBtns = document.querySelectorAll("#numbers button");
         numberBtns.forEach(btn => btn.addEventListener("click", event => {
-            a += event.target.textContent
+            if (operator) {
+                b += event.target.textContent;
+            } else {
+                a += event.target.textContent;
+            }
             updateDisplay();
         }));
 
