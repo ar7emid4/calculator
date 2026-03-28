@@ -86,6 +86,12 @@
 
         let operatorBtns = document.querySelectorAll("#operators button");
         operatorBtns.forEach(btn => btn.addEventListener("click", event =>{
+            if (operator) {
+                a = operate(a, b, operator);
+                b = "";
+                equality = "";
+                result = "";
+            };
             operator = event.target.textContent;
             updateDisplay();
         }));
