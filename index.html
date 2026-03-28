@@ -58,16 +58,16 @@
         function operate (a, b, operator) {
             switch (operator) {
                 case "+":
-                    return add(a, b).toFixed(5);
+                    return add(a, b);
                     break;
                 case "-":
-                    return substract(a, b).toFixed(5);
+                    return substract(a, b);
                     break;
                 case "*":
-                    return multiply(a, b).toFixed(5);
+                    return multiply(a, b);
                     break;
                 case "/":
-                    return divide(a, b).toFixed(5);
+                    return Math.round(divide(a, b) * 100000) / 100000;
                     break
             }
         }
